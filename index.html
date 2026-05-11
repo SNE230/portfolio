@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description"
+    content="Portfolio de Sanae Elkhaldi, intégratrice IA et développeuse web full-stack basée à Sale, Maroc.">
+  <title>Sanae Elkhaldi | Intégratrice IA & Développeuse Web Full-Stack</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --panel: rgba(255, 255, 255, 0.84);
+      --panel-strong: #ffffff;
+      --text: #121212;
+      --muted: #5f5b53;
+      --line: rgba(18, 18, 18, 0.12);
+      --accent: #0f7a67;
+      --accent-2: #c26a3b;
+      --accent-3: #2f5f9c;
+      --shadow: 0 24px 70px rgba(18, 18, 18, 0.10);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 94px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(15, 122, 103, 0.12), transparent 28%),
+        radial-gradient(circle at top right, rgba(194, 106, 59, 0.14), transparent 24%),
+        linear-gradient(180deg, #f8f5ef 0%, var(--bg) 100%);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      transform: translateY(-180%);
+      background: var(--text);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(244, 241, 234, 0.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-shell,
+    .hero-grid,
+    .section,
+    .section.band>.section-inner {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav-shell {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--text), #2d3a36);
+      color: #fff;
+      box-shadow: inset 0 -3px 0 var(--accent);
+    }
+
+    .brand span:last-child {
+      font-size: 0.96rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .nav-links a.social-nav {
+      width: 42px;
+      height: 42px;
+      justify-content: center;
+      padding: 0;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(18, 18, 18, 0.10);
+    }
+
+    .nav-links a.social-nav svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links a.is-active {
+      color: var(--text);
+      background: rgba(15, 122, 103, 0.10);
+      outline: none;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .button,
+    .icon-button {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--text);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 18px;
+      font-weight: 900;
+      font-size: 0.94rem;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--text), #2d3a36);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .button:hover,
+    .button:focus-visible,
+    .icon-button:hover,
+    .icon-button:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #menuButton {
+      display: none;
+    }
+
+    .icon-button svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    main {
+      overflow: clip;
+    }
+
+    .hero {
+      position: relative;
+      padding: 92px 0 70px;
+      min-height: 84svh;
+      display: flex;
+      align-items: center;
+      isolation: isolate;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 320px;
+      height: 320px;
+      right: -120px;
+      top: 20px;
+      background: rgba(15, 122, 103, 0.14);
+      z-index: 0;
+    }
+
+    .hero::after {
+      width: 220px;
+      height: 220px;
+      left: -100px;
+      bottom: 30px;
+      background: rgba(194, 106, 59, 0.13);
+      z-index: 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 26px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 900;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      max-width: 12ch;
+    }
+
+    .hero-lead {
+      max-width: 60ch;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .hero-card {
+      padding: 26px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.70));
+      border: 1px solid rgba(18, 18, 18, 0.10);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card img,
+    .profile-media img {
+      width: min(100%, 360px);
+      height: 520px;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      object-fit: cover;
+      object-position: center 18%;
+      box-shadow: 0 18px 38px rgba(18, 18, 18, 0.12);
+    }
+
+    .profile-media img {
+      width: min(100% - 32px, 300px);
+      height: 375px;
+      margin: 0 auto;
+    }
+
+    .hero-card .monogram {
+      width: 132px;
+      height: 132px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--text), #304742);
+      color: #fff;
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      box-shadow: inset 0 -6px 0 var(--accent);
+    }
+
+    .hero-card strong {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .hero-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hero-card ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .hero-card li {
+      padding-left: 16px;
+      position: relative;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .hero-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.8em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    .quick-facts {
+      width: min(var(--max), calc(100% - 40px));
+      margin: -28px auto 0;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .fact,
+    .card,
+    .timeline-item,
+    .contact-panel {
+      border-radius: var(--radius);
+      background: var(--panel);
+      border: 1px solid rgba(18, 18, 18, 0.10);
+      box-shadow: var(--shadow);
+    }
+
+    .fact {
+      min-height: 106px;
+      padding: 20px;
+    }
+
+    .fact strong {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.93rem;
+    }
+
+    .section {
+      padding: 92px 0;
+    }
+
+    .section.band {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.56);
+      border-top: 1px solid rgba(18, 18, 18, 0.08);
+      border-bottom: 1px solid rgba(18, 18, 18, 0.08);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 0.92rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.05rem, 3vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+      gap: 30px;
+      align-items: start;
+    }
+
+    .profile-panel {
+      overflow: hidden;
+      position: sticky;
+      top: 94px;
+    }
+
+    .profile-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(15, 122, 103, 0.16), transparent 34%),
+        linear-gradient(135deg, #f4ede1, #ffffff);
+    }
+
+    .profile-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.08) 100%),
+        linear-gradient(135deg, rgba(194, 106, 59, 0.07), transparent 42%);
+      pointer-events: none;
+    }
+
+    .profile-media .monogram {
+      position: relative;
+      z-index: 1;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--text), #2f4741);
+      color: #fff;
+      font-size: 3.3rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      box-shadow: 0 18px 34px rgba(18, 18, 18, 0.16);
+    }
+
+    .profile-panel figcaption {
+      padding: 18px;
+      background: var(--panel-strong);
+    }
+
+    .profile-panel strong {
+      display: block;
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+
+    .profile-panel span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .about-copy {
+      display: grid;
+      gap: 16px;
+      color: #2d2a26;
+      font-size: 1.02rem;
+    }
+
+    .about-copy p {
+      margin: 0;
+    }
+
+    .highlight-grid,
+    .skills-grid,
+    .projects-grid,
+    .education-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .highlight-grid {
+      margin-top: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .education-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 22px;
+      min-height: 100%;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 122, 103, 0.10);
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .mark.blue {
+      background: rgba(47, 95, 156, 0.12);
+      color: var(--accent-3);
+    }
+
+    .mark.coral {
+      background: rgba(194, 106, 59, 0.14);
+      color: var(--accent-2);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      line-height: 1.18;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .skill-list {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .skill-list li {
+      color: var(--muted);
+      padding-left: 18px;
+      position: relative;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .skill-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-top: 5px solid var(--accent);
+    }
+
+    .project-card:nth-child(2) {
+      border-top-color: var(--accent-3);
+    }
+
+    .project-card:nth-child(3) {
+      border-top-color: var(--accent-2);
+    }
+
+    .project-card:nth-child(4) {
+      border-top-color: #8a6f2f;
+    }
+
+    .project-card:nth-child(5) {
+      border-top-color: #c8a24a;
+    }
+
+    .project-card:nth-child(6) {
+      border-top-color: var(--accent-3);
+    }
+
+    .project-meta {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 0.86rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: rgba(18, 18, 18, 0.06);
+      color: #31302e;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px;
+    }
+
+    .timeline-date {
+      color: var(--accent);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+      line-height: 1.2;
+    }
+
+    .timeline-company {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .timeline-item ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #2f2d29;
+    }
+
+    .education-card .year {
+      display: inline-flex;
+      margin-bottom: 16px;
+      color: var(--accent);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .contact-panel {
+      padding: 28px;
+    }
+
+    .contact-panel.dark {
+      background: linear-gradient(135deg, var(--text), #243833);
+      color: #fff;
+      border-color: rgba(18, 18, 18, 0.24);
+    }
+
+    .contact-panel h3 {
+      margin: 0 0 10px;
+      font-size: 1.55rem;
+      line-height: 1.12;
+    }
+
+    .contact-panel p {
+      margin: 0 0 24px;
+      color: inherit;
+      opacity: 0.78;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .contact-link {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .contact-panel.light .contact-link {
+      background: rgba(18, 18, 18, 0.06);
+      color: var(--text);
+    }
+
+    .contact-link span {
+      color: inherit;
+      opacity: 0.68;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .download-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .language-list {
+      display: grid;
+      gap: 12px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .language-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 800;
+    }
+
+    .language-list span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .site-footer {
+      padding: 30px 0 44px;
+      color: var(--muted);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .button,
+      .icon-button,
+      .reveal {
+        transition: none;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 1060px) {
+
+      .hero-grid,
+      .section-head,
+      .about-grid,
+      .contact-layout,
+      .timeline-item {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-facts,
+      .projects-grid,
+      .education-grid,
+      .skills-grid,
+      .highlight-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .profile-panel {
+        position: static;
+      }
+
+      .hero h1 {
+        max-width: 14ch;
+      }
+    }
+
+    @media (max-width: 640px) {
+
+      .nav-shell,
+      .hero-grid,
+      .quick-facts,
+      .section,
+      .section.band>.section-inner {
+        width: min(100% - 28px, var(--max));
+      }
+
+      .brand span:last-child {
+        display: none;
+      }
+
+      .nav-actions {
+        gap: 6px;
+      }
+
+      .icon-button,
+      #menuButton {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        left: 14px;
+        right: 14px;
+        top: 84px;
+        display: none;
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.96);
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.is-open {
+        display: grid;
+      }
+
+      .nav-links a {
+        min-height: 46px;
+        justify-content: flex-start;
+      }
+
+      .nav-links a.social-nav {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 0 12px;
+      }
+
+      .nav-links a.social-nav::after {
+        content: attr(aria-label);
+      }
+
+      .nav-actions .button.primary,
+      .nav-actions a.icon-button {
+        display: none;
+      }
+
+      .hero {
+        padding: 86px 0 56px;
+      }
+
+      .hero-actions,
+      .download-row {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-card img {
+        height: 430px;
+      }
+
+      .quick-facts,
+      .projects-grid,
+      .education-grid,
+      .skills-grid,
+      .highlight-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#home" aria-label="Sanae Elkhaldi home">
+        <span class="brand-mark">SE</span>
+        <span>Sanae Elkhaldi</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navigation principale">
+        <a href="#about">Profil</a>
+        <a href="#skills">Compétences</a>
+        <a href="#projects">Projets</a>
+        <a href="#experience">Expérience</a>
+        <a href="#education">Formation</a>
+        <a href="#contact">Contact</a>
+        <a class="social-nav" href="https://www.linkedin.com/in/sanae-el-khaldi-4a0413327/" target="_blank"
+          rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor"
+              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+          </svg>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="button primary" href="sanaeee.pdf" download>Télécharger le CV</a>
+        <button class="icon-button" type="button" id="menuButton" aria-controls="navLinks" aria-expanded="false"
+          aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor"
+              d="M4 6.5A1.5 1.5 0 0 1 5.5 5h13a1.5 1.5 0 0 1 0 3h-13A1.5 1.5 0 0 1 4 6.5Zm0 5.5a1.5 1.5 0 0 1 1.5-1.5h13a1.5 1.5 0 0 1 0 3h-13A1.5 1.5 0 0 1 4 12Zm0 5.5A1.5 1.5 0 0 1 5.5 16h13a1.5 1.5 0 0 1 0 3h-13A1.5 1.5 0 0 1 4 17.5Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="intro-title">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Intégratrice IA et développeuse web full-stack</p>
+          <h1 id="intro-title">El khaldi Sanae</h1><h2 style="color: rgba(98, 85, 85, 0.56);"> crée des solutions web et IA orientées produit.</h2>
+          <p class="hero-lead">Intégratrice en intelligence artificielle et développeuse Full-Stack, passionnée par le développement
+web. Expérimentée dans la création de sites statiques et dynamiques, je suis motivée, rigoureuse et
+prête à contribuer à des projets techniques innovants.</p>
+          <div class="hero-actions">
+            <a class="button primary"
+              href="mailto:sanaeelkhaldi23@gmail.com?subject=Contact%20portfolio%20-%20Sanae%20Elkhaldi">Envoyer un
+              email</a>
+            <a class="button" href="tel:+212763403655">Appeler</a>
+            <a class="button" href="https://www.linkedin.com/in/sanae-el-khaldi-4a0413327/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="button" href="sanaeee.pdf" download>CV PDF</a>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="Résumé rapide">
+          <img src="assets/1746141877894.jpg" alt="Photo de Sanae Elkhaldi" width="300" height="375">
+          <strong>El khaldi Sanae</strong>
+          <p>Sale | sanaeelkhaldi23@gmail.com | 0763403655</p>
+          <ul>
+            <li>IA: Python, Node.js</li>
+            <li>Web: React, PHP, Laravel</li>
+            <li>Outils: Figma, Excel, GitHub</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <div class="quick-facts reveal" aria-label="Portfolio highlights">
+      <div class="fact"><strong>IA</strong><span>Python, automatisation, intégration</span></div>
+      <div class="fact"><strong>Full-stack</strong><span>React, PHP, Laravel, Node.js, express.js</span></div>
+      <div class="fact"><strong>Data</strong><span>MySQL et outils bureautiques</span></div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker">Profil professionnel</p>
+          <h2>IA, web et autonomie sur des projets concrets.</h2>
+        </div>
+        <p>Sanae Elkhaldi est une intégratrice IA et développeuse web full-stack. Elle combine Python,
+          Node.js, MySQL et Excel avec HTML, CSS, JavaScript, React, PHP, Laravel et Bootstrap.</p>
+      </div>
+
+      <div class="about-grid">
+        <figure class="profile-panel reveal">
+          <div class="profile-media">
+            <img src="assets/1746141877894.jpg" alt="Photo de Sanae Elkhaldi" width="300" height="375">
+          </div>
+          <figcaption>
+            <strong>Sanae Elkhaldi</strong>
+            <span>Intégratrice IA - Développeuse web full-stack</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="about-copy reveal">
+            <p>Le profil met en avant une base solide en développement web et une orientation appliquée vers
+              l’intelligence artificielle, avec des projets académiques et des interfaces responsives.</p>
+            <p>Les travaux mentionnés dans le CV couvrent l’intégration de solutions IA, la création de plateformes web,
+              et l’utilisation d’outils de collaboration pour livrer des résultats propres et exploitables.</p>
+            <p>
+            La stack technique maîtrisée comprend HTML5, CSS3, JavaScript, React.js, PHP,
+            Node.js, Python, Laravel, Bootstrap et MySQL, avec une expérience en développement
+            d’applications web modernes, interfaces responsives et intégration back-end.
+            </p>
+          </div>
+
+          <div class="highlight-grid">
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="mark">01</div>
+              </div>
+              <h3>Intégration IA</h3>
+              <p>Python, automatisation, intégration de solutions intelligentes et usage d’outils d’analyse.</p>
+            </article>
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="mark blue">02</div>
+              </div>
+              <h3>Développement web</h3>
+              <p>HTML, CSS, JavaScript, React, PHP, Node.js, Laravel et Bootstrap pour des interfaces utiles et
+                responsives.</p>
+            </article>
+            <article class="card reveal">
+              <div class="card-top">
+                <div class="mark coral">03</div>
+              </div>
+              <h3>Outils et collaboration</h3>
+              <p>VS Code, Figma, Word, Excel, PowerPoint, Scrum, GitHub et Jira pour travailler proprement en équipe.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="skills">
+      <div class="section-inner">
+        <div class="section-head reveal">
+            <h1 class="section-kicker">Compétences</h1>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card reveal">
+            <h3>Langages &amp; Frameworks</h3>
+            <ul class="skill-list">
+              <li>HTML, CSS, JavaScript</li>
+              <li>React, Redux, API REST</li>
+              <li>PHP, Node.js, Express.js</li>
+              <li>Python, Laravel, Bootstrap</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3>Intelligence artificielle</h3>
+            <ul class="skill-list">
+              <li>Python</li>
+              <li>Intégration IA</li>
+              <li>Automatisation</li>
+              <li>Analyse de données</li>
+  
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3>Outils  &amp; méthodes</h3>
+            <ul class="skill-list">
+              <li>VS Code</li>
+              <li>Figma</li>
+              <li>Word, Excel, PowerPoint</li>
+               <li>Scrum et organisation des tâches</li>
+              <li>GitHub, Jira et documentation</li>
+              <li>Livraison claire et responsive</li>
+            </ul>
+          </article>
+          <article class="card reveal">
+            <h3>Bases de données</h3>
+            <ul class="skill-list">
+              <li>MySQL</li>
+              <li>MongoDB</li>
+              <li>SQL Server</li>
+              <li>PostgreSQL</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker">Projets</p>
+          <h2>Projets réalisés</h2>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="card project-card reveal">
+          <div>
+            <p class="project-meta">En cours - AI SaaS</p>
+            <h3>SyndicAI-SSP</h3>
+            <p>Projet en cours de développement: plateforme SaaS de gestion de syndic et biens immobiliers, avec portails utilisateurs, automatisation, génération de documents et assistant IA.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">En cours</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">Streamlit</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </article>
+
+        <article class="card project-card reveal">
+          <div>
+            <p class="project-meta">Stage - E-commerce</p>
+            <h3>Site e-commerce de bijoux dorés</h3>
+            <p>Boutique en ligne responsive pour des bijoux dorés avec catalogue produits, panier, gestion des commandes et API back-end.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Express.js</span>
+            <span class="tag">API REST</span>
+            <span class="tag">E-commerce</span>
+          </div>
+        </article>
+
+        <article class="card project-card reveal">
+          <div>
+            <p class="project-meta">Juin 2025</p>
+            <h3>Plateforme de gestion des demandes d’absences</h3>
+            <p>Application web pour gérer les demandes d’absence avec une interface React, Redux et une intégration API REST.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Redux</span>
+            <span class="tag">API REST</span>
+            <span class="tag">Front-end</span>
+          </div>
+        </article>
+
+        <article class="card project-card reveal">
+          <div>
+            <p class="project-meta">Juin 2024</p>
+            <h3>Plateforme de gestion des événements</h3>
+            <p>Application web pour créer, organiser et gérer des événements avec une interface React et une API Node.js/Express.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Redux</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Express.js</span>
+          </div>
+        </article>
+
+        <article class="card project-card reveal">
+          <div>
+            <p class="project-meta">Mars 2024</p>
+            <h3>Plateforme de gestion des absences</h3>
+            <p>Projet scolaire pour organiser les absences avec authentification, gestion des données et interface simple à maintenir.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">PHP</span>
+            <span class="tag">PDO</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">JavaScript</span>
+          </div>
+        </article>
+
+        <article class="card project-card reveal">
+          <div>
+            <p class="project-meta">Décembre 2023</p>
+            <h3>Site vitrine - Boulangerie</h3>
+            <p>Site vitrine responsive pour présenter une boulangerie, ses services et ses produits avec une interface claire.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Bootstrap</span>
+            <span class="tag">Responsive</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section band" id="experience">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">Expérience</p>
+            <h2>Parcours récent et pratique appliquée.</h2>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-date">Octobre 2025</div>
+            <div>
+              <h3>Stagiaire Assurance Qualité</h3>
+              <p class="timeline-company">SMART DIGITAL SPACE - Souktop.com</p>
+              <ul>
+                <li>Tests fonctionnels techniques pour améliorer la qualité d’un SaaS e-commerce.</li>
+                <li>Documentation et suivi des anomalies.</li>
+                <li>Contribution à la fiabilité et à la performance du produit.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-date">Avril - Mai 2025</div>
+            <div>
+              <h3>Stagiaire Développeuse Python</h3>
+              <p class="timeline-company">ONCF</p>
+              <ul>
+                <li>Application de gestion des cartes de transport avec Python, Node.js, MySQL et Excel.</li>
+                <li>Importation, validation automatisée de fichiers Excel et insertion en base MySQL.</li>
+                <li>Interface de correction des erreurs et génération de rapports PDF.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="section-head reveal">
+        <div>
+          <p class="section-kicker">Formation</p>
+          <h2>Formation</h2>
+        </div>
+      </div>
+
+      <div class="education-grid">
+        <article class="card education-card reveal">
+          <span class="year">2025 - 2026</span>
+          <h3>IDS — Formation en Intelligence Artificielle</h3>
+          <p>Formation en alternance orientée intégration IA, automatisation et usages concrets des outils numériques.</p>
+        </article>
+        <article class="card education-card reveal">
+          <span class="year">2023 - 2025</span>
+          <h3>ISTA Hay Salam — Développement Digital Full-Stack</h3>
+          <p>Formation pratique en développement web front-end, back-end, bases de données et gestion de projets.</p>
+        </article>
+        <article class="card education-card reveal">
+          <span class="year">2022 - 2023</span>
+          <h3>Baccalauréat — Sciences Expérimentales</h3>
+          <p>Option Physique-Chimie, avec une base scientifique utile pour l’analyse, la logique et la résolution de problèmes.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section band" id="contact">
+      <div class="section-inner">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-kicker">Contact</p>
+            <h2>Disponible pour des opportunités IA et full-stack.</h2>
+          </div>
+          <p>Pour un stage, une mission junior ou une collaboration, les liens directs ci-dessous sont les plus rapides.
+          </p>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-panel dark reveal">
+            <h3>Entrer en contact</h3>
+            <p>Envoyer un email, appeler directement ou télécharger le CV PDF.</p>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:sanaeelkhaldi23@gmail.com">
+                sanaeelkhaldi23@gmail.com
+                <span>Email</span>
+              </a>
+              <a class="contact-link" href="tel:+212763403655">
+                0763403655
+                <span>Phone</span>
+              </a>
+              <a class="contact-link" href="https://www.linkedin.com/in/sanae-el-khaldi-4a0413327/" target="_blank"
+                rel="noopener">
+                LinkedIn
+                <span>Profil</span>
+              </a>
+              <a class="contact-link" href="https://github.com/SNE230" target="_blank" rel="noopener">
+                GitHub
+                <span>Repos</span>
+              </a>
+              <a class="contact-link" href="sanaeee.pdf" download>
+                CV PDF
+                <span>Téléchargement</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-panel light reveal">
+            <h3>Langues</h3>
+            <div class="download-row">
+              <a class="button primary" href="sanaeee.pdf" download>Télécharger le CV</a>
+            </div>
+
+            <ul class="language-list" aria-label="Languages">
+              <li>Arabe <span>Natif</span></li>
+              <li>Français <span>Courant</span></li>
+              <li>Anglais <span>Intermédiaire</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Sanae Elkhaldi - Portfolio</span>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    const navItems = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("is-open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+    });
+
+    navItems.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+      });
+    });
+
+    const sections = navItems.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navItems.forEach((link) => {
+          link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: "-42% 0px -48% 0px", threshold: 0.01 });
+
+    sections.forEach((section) => activeObserver.observe(section));
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
+  </script>
+</body>
+
+</html>
